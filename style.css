@@ -1,5 +1,21 @@
 :root {
+  --bg-main: #f8fafc;
+  --bg-header: rgba(248, 250, 252, 0.92);
+  --bg-surface: #ffffff;
+  --bg-card: #f1f5f9;
+  --border-subtle: #cbd5e1;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --accent-blue: #0284c7;
+  --accent-purple: #4f46e5;
+  --btn-text: #ffffff;
+  --shadow-card: 0 6px 16px rgba(15, 23, 42, 0.08);
+  --font-sans: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+body.dark {
   --bg-main: #0b0f19;
+  --bg-header: rgba(11, 15, 25, 0.9);
   --bg-surface: #131b2e;
   --bg-card: #182238;
   --border-subtle: #26334d;
@@ -7,7 +23,8 @@
   --text-secondary: #94a3b8;
   --accent-blue: #38bdf8;
   --accent-purple: #818cf8;
-  --font-sans: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --btn-text: #0b0f19;
+  --shadow-card: 0 8px 20px rgba(0, 0, 0, 0.25);
 }
 
 * {
@@ -25,11 +42,11 @@ body {
   background-color: var(--bg-main);
   color: var(--text-primary);
   line-height: 1.65;
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
-/* Header & Navigation */
 header {
-  background-color: rgba(11, 15, 25, 0.9);
+  background-color: var(--bg-header);
   backdrop-filter: blur(10px);
   position: sticky;
   top: 0;
@@ -44,6 +61,7 @@ header {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 1rem;
 }
 
 .logo {
@@ -57,10 +75,35 @@ header {
   color: var(--accent-blue);
 }
 
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  order: 2;
+}
+
+.theme-toggle {
+  background-color: var(--bg-card);
+  color: var(--text-primary);
+  border: 1px solid var(--border-subtle);
+  padding: 0.45rem 0.9rem;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.2s ease, transform 0.15s ease;
+}
+
+.theme-toggle:hover {
+  border-color: var(--accent-blue);
+  transform: translateY(-1px);
+}
+
 .nav-links {
   list-style: none;
   display: flex;
-  gap: 2rem;
+  gap: 1.75rem;
+  order: 1;
 }
 
 .nav-links a {
@@ -75,7 +118,6 @@ header {
   color: var(--accent-blue);
 }
 
-/* Hero / About Section */
 .hero-section {
   max-width: 1100px;
   margin: 0 auto;
@@ -84,9 +126,9 @@ header {
 
 .hero-badge {
   display: inline-block;
-  background-color: rgba(56, 189, 248, 0.1);
+  background-color: rgba(56, 189, 248, 0.12);
   color: var(--accent-blue);
-  border: 1px solid rgba(56, 189, 248, 0.3);
+  border: 1px solid rgba(56, 189, 248, 0.35);
   padding: 0.35rem 0.9rem;
   border-radius: 999px;
   font-size: 0.85rem;
@@ -114,7 +156,6 @@ header {
   margin-bottom: 2.5rem;
 }
 
-/* Stats Row */
 .stats-row {
   display: flex;
   gap: 1.5rem;
@@ -128,6 +169,7 @@ header {
   border-radius: 12px;
   display: flex;
   flex-direction: column;
+  box-shadow: var(--shadow-card);
 }
 
 .stat-number {
@@ -141,7 +183,6 @@ header {
   color: var(--text-secondary);
 }
 
-/* Skills Pills */
 .skills-wrapper h3 {
   font-size: 1rem;
   text-transform: uppercase;
@@ -157,7 +198,7 @@ header {
 }
 
 .skill-pill {
-  background-color: var(--bg-card);
+  background-color: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   color: var(--text-primary);
   padding: 0.45rem 1rem;
@@ -166,7 +207,6 @@ header {
   font-weight: 500;
 }
 
-/* General Sections */
 .section {
   max-width: 1100px;
   margin: 0 auto;
@@ -187,7 +227,6 @@ header {
   font-size: 1rem;
 }
 
-/* Experience & Education */
 .experience-row {
   display: flex;
   gap: 1.5rem;
@@ -199,6 +238,7 @@ header {
   border: 1px solid var(--border-subtle);
   border-radius: 12px;
   padding: 1.75rem;
+  box-shadow: var(--shadow-card);
 }
 
 .exp-top {
@@ -221,7 +261,32 @@ header {
   font-size: 0.95rem;
 }
 
-/* Projects Flexbox Grid */
+.filter-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 2rem;
+}
+
+.filter-btn {
+  background-color: var(--bg-surface);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-subtle);
+  padding: 0.5rem 1.2rem;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+  background-color: var(--accent-blue);
+  color: var(--btn-text);
+  border-color: var(--accent-blue);
+}
+
 .projects-container {
   display: flex;
   flex-wrap: wrap;
@@ -237,7 +302,7 @@ header {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+  box-shadow: var(--shadow-card);
   transition: transform 0.25s ease, border-color 0.25s ease;
 }
 
@@ -248,6 +313,7 @@ header {
 
 .card-tags {
   display: flex;
+  flex-wrap: wrap;
   gap: 0.5rem;
   margin-bottom: 1rem;
 }
@@ -257,7 +323,7 @@ header {
   font-weight: 600;
   padding: 0.25rem 0.65rem;
   border-radius: 6px;
-  background-color: rgba(129, 140, 248, 0.12);
+  background-color: rgba(129, 140, 248, 0.14);
   color: var(--accent-purple);
 }
 
@@ -286,6 +352,115 @@ header {
   color: var(--text-primary);
 }
 
+/* Week 3: GitHub Repos Section */
+.repos-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.repos-header .section-header {
+  margin-bottom: 0;
+}
+
+.repo-filter-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.repo-filter-wrapper label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.language-select {
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border-subtle);
+  padding: 0.5rem 0.9rem;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.repos-status {
+  color: var(--text-secondary);
+  font-size: 1rem;
+  padding: 1rem 0;
+}
+
+.repos-status.error {
+  color: #ef4444;
+  background-color: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  padding: 1rem 1.25rem;
+  border-radius: 10px;
+}
+
+.repos-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+}
+
+.repo-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  padding: 1.5rem;
+  flex: 1 1 calc(33.333% - 1.25rem);
+  min-width: 260px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.repo-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent-blue);
+}
+
+.repo-card h3 {
+  font-size: 1.15rem;
+  margin-bottom: 0.6rem;
+  word-break: break-word;
+}
+
+.repo-card p {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  margin-bottom: 1.25rem;
+}
+
+.repo-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.repo-stats {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.repo-lang {
+  font-weight: 600;
+  color: var(--accent-purple);
+}
+
 /* Contact Section */
 .contact-box {
   background: linear-gradient(135deg, var(--bg-surface), var(--bg-card));
@@ -293,6 +468,7 @@ header {
   border-radius: 16px;
   padding: 3rem 2rem;
   text-align: center;
+  box-shadow: var(--shadow-card);
 }
 
 .contact-box h2 {
@@ -318,7 +494,7 @@ header {
   border-radius: 8px;
   font-weight: 600;
   font-size: 0.95rem;
-  transition: transform 0.2s ease, opacity 0.2s ease;
+  transition: transform 0.2s ease;
 }
 
 .contact-btn:hover {
@@ -327,7 +503,7 @@ header {
 
 .contact-btn.primary {
   background: linear-gradient(90deg, var(--accent-blue), var(--accent-purple));
-  color: #0b0f19;
+  color: var(--btn-text);
 }
 
 .contact-btn.secondary {
@@ -336,7 +512,6 @@ header {
   border: 1px solid var(--border-subtle);
 }
 
-/* Footer */
 footer {
   text-align: center;
   padding: 2.5rem 1rem;
@@ -344,46 +519,18 @@ footer {
   color: var(--text-secondary);
   font-size: 0.9rem;
 }
-/* Week 2: Filter Buttons */
-.filter-buttons {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-  margin-bottom: 2rem;
-}
 
-.filter-btn {
-  background-color: var(--bg-surface);
-  color: var(--text-secondary);
-  border: 1px solid var(--border-subtle);
-  padding: 0.5rem 1.2rem;
-  border-radius: 8px;
-  font-size: 0.9rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.filter-btn:hover,
-.filter-btn.active {
-  background-color: var(--accent-blue);
-  color: var(--bg-main);
-  border-color: var(--accent-blue);
-}
-
-/* Week 2: Hamburger Button (Hidden on Desktop) */
 .menu-btn {
   display: none;
   background: none;
   border: 1px solid var(--border-subtle);
   color: var(--text-primary);
   font-size: 1.5rem;
-  padding: 0.25rem 0.6rem;
+  padding: 0.2rem 0.6rem;
   border-radius: 6px;
   cursor: pointer;
 }
 
-/* Week 2: Responsive Media Queries */
 @media (max-width: 768px) {
   .menu-btn {
     display: block;
@@ -424,7 +571,8 @@ footer {
     flex-direction: column;
   }
 
-  .project-card {
+  .project-card,
+  .repo-card {
     flex: 1 1 100%;
   }
 }

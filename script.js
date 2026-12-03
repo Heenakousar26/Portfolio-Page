@@ -1,6 +1,3 @@
-console.log("Week 2 script.js loaded successfully!");
-
-// 1. Mobile Hamburger Menu Toggle
 const menuBtn = document.querySelector("#menu-btn");
 const navLinks = document.querySelector("#nav-links");
 
@@ -8,14 +5,33 @@ menuBtn.addEventListener("click", () => {
   navLinks.classList.toggle("open");
 });
 
-// Stretch Goal: Close mobile menu when a nav link is clicked
 document.querySelectorAll(".nav-links a").forEach((link) => {
   link.addEventListener("click", () => {
     navLinks.classList.remove("open");
   });
 });
 
-// 2. Projects Data Array
+const themeToggle = document.querySelector("#theme-toggle");
+
+function applyTheme(theme) {
+  if (theme === "dark") {
+    document.body.classList.add("dark");
+    themeToggle.textContent = "☀️ Light";
+  } else {
+    document.body.classList.remove("dark");
+    themeToggle.textContent = "🌙 Dark";
+  }
+}
+
+const savedTheme = localStorage.getItem("portfolio-theme") || "dark";
+applyTheme(savedTheme);
+
+themeToggle.addEventListener("click", () => {
+  const nextTheme = document.body.classList.contains("dark") ? "light" : "dark";
+  localStorage.setItem("portfolio-theme", nextTheme);
+  applyTheme(nextTheme);
+});
+
 const projects = [
   {
     title: "AI Resume Matcher",
@@ -47,7 +63,6 @@ const projects = [
   }
 ];
 
-// 3. Render Projects Function
 const projectsContainer = document.querySelector("#projects-container");
 const filterButtons = document.querySelectorAll(".filter-btn");
 
@@ -77,7 +92,6 @@ function renderProjects(category = "All") {
     .join("");
 }
 
-// 4. Filter Button Click Events (Stretch Goal: Active Button Highlight)
 filterButtons.forEach((btn) => {
   btn.addEventListener("click", () => {
     filterButtons.forEach((b) => b.classList.remove("active"));
@@ -86,5 +100,84 @@ filterButtons.forEach((btn) => {
   });
 });
 
-// Initial render
 renderProjects();
+
+const reposContainer = document.querySelector("#repos-container");
+const reposStatus = document.querySelector("#repos-status");
+const languageFilter = document.querySelector("#language-filter");
+let allRepos = [];
+
+function renderRepos(reposList) {
+  reposContainer.innerHTML = reposList
+    .map(
+      (repo) => `
+      <article class="repo-card">
+        <div>
+          <h3>${repo.name}</h3>
+          <p>${repo.description || "No description yet"}</p>
+        </div>
+        <div class="repo-meta">
+          <div class="repo-stats">
+            <span class="repo-lang">${repo.language || "Code"}</span>
+            <span>&#9733; ${repo.stargazers_count}</span>
+          </div>
+          <a href="${repo.html_url}" target="_blank" class="btn">Repo &rarr;</a>
+        </div>
+      </article>
+    `
+    )
+    .join("");
+}
+
+function populateLanguageDropdown(reposList) {
+  const languages = [
+    ...new Set(reposList.map((repo) => repo.language).filter(Boolean))
+  ];
+
+  languages.forEach((lang) => {
+    const option = document.createElement("option");
+    option.value = lang;
+    option.textContent = lang;
+    languageFilter.appendChild(option);
+  });
+}
+
+languageFilter.addEventListener("change", () => {
+  const selected = languageFilter.value;
+  const filtered =
+    selected === "All"
+      ? allRepos
+      : allRepos.filter((repo) => repo.language === selected);
+  renderRepos(filtered);
+});
+
+async function loadRepos() {
+  reposStatus.textContent = "Loading repositories...";
+  reposStatus.classList.remove("error");
+  reposStatus.style.display = "block";
+
+  try {
+    const response = await fetch(
+      "https://api.github.com/users/Heenakousar26/repos?per_page=100"
+    );
+
+    if (!response.ok) {
+      throw new Error(`GitHub API error: ${response.status}`);
+    }
+
+    const data = await response.json();
+    allRepos = data.sort(
+      (a, b) => new Date(b.updated_at) - new Date(a.updated_at)
+    );
+
+    reposStatus.style.display = "none";
+    populateLanguageDropdown(allRepos);
+    renderRepos(allRepos);
+  } catch (error) {
+    reposStatus.textContent =
+      "Unable to load GitHub repositories right now. Please check your connection or try again later.";
+    reposStatus.classList.add("error");
+  }
+}
+
+loadRepos();

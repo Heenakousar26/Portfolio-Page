@@ -11,11 +11,15 @@
   <header>
     <nav class="navbar">
       <div class="logo">Heena<span>.dev</span></div>
-      <button id="menu-btn" class="menu-btn" aria-label="Toggle navigation">&#9776;</button>
+      <div class="nav-actions">
+        <button id="theme-toggle" class="theme-toggle" aria-label="Toggle color theme">☀️ Light</button>
+        <button id="menu-btn" class="menu-btn" aria-label="Toggle navigation">&#9776;</button>
+      </div>
       <ul id="nav-links" class="nav-links">
         <li><a href="#about">About</a></li>
         <li><a href="#experience">Experience</a></li>
         <li><a href="#projects">Projects</a></li>
+        <li><a href="#github-repos">GitHub Repos</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
     </nav>
@@ -105,6 +109,25 @@
       <div id="projects-container" class="projects-container"></div>
     </section>
 
+    <section id="github-repos" class="section">
+      <div class="repos-header">
+        <div class="section-header">
+          <h2>My GitHub Repos</h2>
+          <p>Live public repositories fetched from the GitHub REST API</p>
+        </div>
+
+        <div class="repo-filter-wrapper">
+          <label for="language-filter">Language:</label>
+          <select id="language-filter" class="language-select">
+            <option value="All">All Languages</option>
+          </select>
+        </div>
+      </div>
+
+      <p id="repos-status" class="repos-status">Loading repositories...</p>
+      <div id="repos-container" class="repos-container"></div>
+    </section>
+
     <section id="contact" class="section">
       <div class="contact-box">
         <h2>Let's Build Together</h2>
@@ -112,7 +135,7 @@
           I am actively looking for entry-level Software Engineer, Java Developer, and Full Stack Developer opportunities. Feel free to reach out!
         </p>
         <div class="contact-links">
-          <a href="mailto:your.email@example.com" class="contact-btn primary">Email Me</a>
+          <a href="mailto:heenakousar12354@gmail.com" class="contact-btn primary">Email Me</a>
           <a href="https://github.com/Heenakousar26" target="_blank" class="contact-btn secondary">GitHub Profile</a>
           <a href="https://linkedin.com/in/yourusername" target="_blank" class="contact-btn secondary">LinkedIn</a>
         </div>
